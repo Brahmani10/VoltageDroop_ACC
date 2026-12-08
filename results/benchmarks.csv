@@ -1,0 +1,4 @@
+benchmark,mean_toggles,max_current_A,max_droop_mV,samples_over_40mV,pred_RMSE_mV,pred_R2,viol_fixed,viol_acc,samples,acc_avg_ns,static_common_ns,acc_speed_x
+resonant,34.8,4.02,151.1,743,3.69,0.995,903,0,3962,0.891,1.038,1.165
+steady,56.0,4.06,35.9,0,1.02,0.953,22,0,3962,0.878,1.038,1.182
+bursts,31.1,4.06,46.5,5,1.21,0.961,75,0,3962,0.877,1.038,1.184
