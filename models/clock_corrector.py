@@ -54,3 +54,15 @@ if __name__ == "__main__":
 
     res.to_csv(os.path.join(ROOT, "results", "clock_corrected.csv"), index=False)
     print("Saved results/clock_corrected.csv")
+
+    # Table around the first burst: predicted voltage, droop status, stretch factor
+    window = res.loc[296:310]
+    table = window[["cycle", "predicted_voltage_V"]].copy()
+    table["droop_status"] = window["stretched"].map({True: "DROOP", False: "OK"})
+    table["stretch_factor"] = window["clock_period_ns"] / cc.fast
+    table["clock_period_ns"] = window["clock_period_ns"]
+    print("\nCycles 296 to 310 (start of the first burst):")
+    print(table.to_string(index=False, formatters={
+        "predicted_voltage_V": "{:.4f}".format,
+        "stretch_factor": "{:.3f}".format,
+        "clock_period_ns": "{:.2f}".format}))
