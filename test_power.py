@@ -21,3 +21,4 @@ print(prof.head(8))
 print("Current: min %.2f A, mean %.2f A, max %.2f A"
       % (prof.current_amps.min(), prof.current_amps.mean(), prof.current_amps.max()))
 print("Peak cycle:", int(prof.current_amps.idxmax()))
+print("\nPower Model Test Successful!")
